@@ -108,12 +108,12 @@
           </div>
           <span class="date">2026.01 – 2026.02</span>
         </div>
-        <p class="experience-lead">基于 HuggingFace LeRobot 框架，在 Ubuntu 下搭建 Koch 单臂机械臂仿人抓取实验平台，完成多种视觉动作策略的训练、对比与验证。</p>
+        <p class="experience-lead">基于 HuggingFace LeRobot 框架搭建 Koch 六自由度单臂机械臂抓取—放置实验平台，完成从数据采集到真机部署的完整实验验证。</p>
         <ul>
-          <li>完成 LeRobot 框架部署与调试，实现其在 Koch 六自由度单臂机械臂上的稳定运行，搭建积木抓取任务软硬件环境。</li>
-          <li>针对不同摆放姿态的积木抓取，开展 ACT、xvla 等策略对比实验，调优训练步数、batch size 与视觉 backbone。</li>
-          <li>主导全流程实验验证，记录分析各策略抓取成功率，优化运动控制与视觉感知流程，提升任务鲁棒性。</li>
-          <li>整理实验数据与结果形成完整测试报告，为后续优化提供数据支撑。</li>
+          <li>在 Ubuntu 下完成 LeRobot 部署与 Koch 机械臂联调，打通双相机（固定 + 腕部）采集 → 遥操作示教 → Rerun 多模态可视化（RGB + 关节角 + 夹爪状态）→ 策略闭环执行全链路；构建 6 种积木摆放姿态、每种 50 条共 300 条的均衡数据集，轨迹遍布固定摄像头视野全域。</li>
+          <li>以积木被抓取并放入指定位置为成功判据，横向对比多种 LeRobot 原生策略，从抓放成功率、收敛速度与部署成本维度筛选，选定 ACT 和 X-VLA；两者均训练 3 万步，X-VLA 成功率稳定 &gt;95%、ACT 成功率稳定 &gt;90%。</li>
+          <li>围绕训练步数、视觉 backbone（ResNet / ViT）、batch size、chunk size 与相机帧率（30 / 60fps）逐项调优，在真机上对比抓放成功率。</li>
+          <li>整理实验数据与结果，形成完整的测试报告，为后续机械臂抓取任务的优化提供数据支撑。</li>
         </ul>
         <div class="tech"><span>Python</span><span>PyTorch</span><span>LeRobot</span><span>Ubuntu</span><span>OpenCV</span><span>机械臂控制</span></div>
 
@@ -192,12 +192,26 @@
           </div>
           <h4>我做了什么</h4>
           <ul>
-            <li>基于 InsPLAD 公开数据集完成整理划分，构建 5 类输电金具 / 绝缘子检测数据集，训练 + 验证合计 11525 张。</li>
+            <li>基于 InsPLAD 公开数据集完成两级数据整理：构建 5 类输电金具 / 绝缘子检测数据集，训练 + 验证合计 12842 张；按设备类别裁剪 ROI 构建分类数据集，共 11 个缺陷类别、合计 11525 张，单类最大 6351 张。</li>
             <li>编写统一训练脚本，支持检测、分类两阶段任务灵活启停切换。</li>
-            <li>一级用 YOLO26n 预训练权重训练 5 类设备定位模型，检出 glass-insulator、vari-grip 等部件并做边界外扩裁剪。</li>
-            <li>二级按设备类别独立构建分类子数据集，分别训练专属 YOLO26-cls 缺陷分类模型，区分正常、锈蚀、鸟窝、缺帽等缺陷类别，单类别数据集最大 6351 张样本；推理输出 Top-5 类别置信度并汇总判定结果。</li>
+            <li>一级用 YOLO26n 预训练权重训练 5 类设备定位模型，检出 glass-insulator、vari-grip 等部件并做边界外扩裁剪，验证集 mAP50 达 98.7%、mAP50-95 达 85.9%。</li>
+            <li>二级按设备类别分别训练 5 个专属 YOLO26-cls 缺陷分类模型，区分正常、锈蚀、鸟窝、缺帽等类别，Top-1 平均准确率 99.0%、Top-5 均达 100%；推理输出 Top-5 类别置信度并汇总判定结果。</li>
           </ul>
           <div class="tech"><span>Python</span><span>PyTorch</span><span>Ultralytics YOLOv8 / YOLO26</span><span>OpenCV / PIL</span><span>CUDA</span></div>
+
+          <div class="project-figures">
+            <p class="figures-title">训练结果</p>
+            <div class="figures-grid figures-grid-single figures-grid-results">
+              <a class="figure-item" href="assets/uav-detection-result.jpg" data-caption="一级目标检测 YOLO26n 验证结果：5 类设备 P 96.1% / R 97.6% / mAP50 98.7% / mAP50-95 85.9%">
+                <img src="assets/uav-detection-result.jpg" alt="YOLO26n 目标检测验证结果，mAP50 98.7%，mAP50-95 85.9%" loading="lazy">
+                <span>一级检测 · YOLO26n：mAP50 98.7% / mAP50-95 85.9%（5 类设备）</span>
+              </a>
+              <a class="figure-item" href="assets/uav-classification-result.png" data-caption="二级缺陷分类：5 个专属 YOLO26-cls 模型 Top-1 平均 99.0%，Top-5 均达 100%">
+                <img src="assets/uav-classification-result.png" alt="5 个缺陷分类模型的 Top-1 与 Top-5 准确率表" loading="lazy">
+                <span>二级分类 · 5 个模型：Top-1 平均 99.0%，Top-5 均达 100%</span>
+              </a>
+            </div>
+          </div>
 
           <div class="project-figures">
             <p class="figures-title">推理演示</p>
@@ -224,9 +238,10 @@
         </div>
         <div class="project-side">
           <p class="side-label">关键结果</p>
-          <div class="metric"><b>11525</b><span>张训练验证图像</span></div>
-          <div class="metric"><b>5</b><span>类设备目标</span></div>
-          <div class="metric"><b>6351</b><span>单类最大样本数</span></div>
+          <div class="metric"><b>85.9%</b><span>检测 mAP50-95</span></div>
+          <div class="metric"><b>99.0%</b><span>分类 Top-1 均值</span></div>
+          <div class="metric"><b>12842</b><span>张检测图像</span></div>
+          <div class="metric"><b>11525</b><span>张分类图像</span></div>
           <p class="side-foot">证据：两级训练脚本 + 推理流水线 + 缺陷判定汇总</p>
         </div>
       </article>
