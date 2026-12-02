@@ -212,6 +212,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .figures-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .figures-grid-single { grid-template-columns: 1fr; }
 .figures-grid-single .figure-item img { aspect-ratio: 3 / 2; }
+/* 训练结果宽表格截图：保留原始比例铺满，文字清晰 */
+.figures-grid-results .figure-item img { aspect-ratio: auto; }
 .figure-item {
   display: block; border: 1px solid var(--line); border-radius: 10px;
   overflow: hidden; background: #fff; cursor: zoom-in;
